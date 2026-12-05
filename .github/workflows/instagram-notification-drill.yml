@@ -1,0 +1,60 @@
+name: Instagram error notification drill (mock)
+
+on:
+  push:
+    branches: [codex/instagram-connection-check]
+    paths: [.github/workflows/instagram-notification-drill.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  mock-error:
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [authentication, publish-response]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 75c18122c78044b6f50a102be3040d9537f94bf0
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/instagram_assets.py
+            scripts/instagram_publish.py
+          sparse-checkout-cone-mode: false
+      - name: Simulate a failed Instagram operation
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import sys
+          from unittest.mock import Mock, patch
+
+          sys.path.insert(0, 'scripts')
+          import instagram_publish as worker
+
+          scenario = os.environ['SCENARIO']
+          print(f'[MOCK ONLY] {scenario}: no request is sent to Meta.', flush=True)
+          try:
+              if scenario == 'authentication':
+                  error = worker.RequestFailure('graph.facebook.com', 400, {'code': 190})
+                  with patch.object(worker, 'request', side_effect=error):
+                      worker.Graph('mock').health()
+              else:
+                  graph = Mock()
+                  graph.create.return_value = '123'
+                  graph.publish.side_effect = worker.RequestFailure('graph.facebook.com', 503, {'code': 2})
+                  state = {'posts': {}}
+                  worker.post(graph, Mock(), state, 'mock-article', 'mock-commit',
+                              ['https://example.invalid/photo.jpg'], 'Mock', lambda: None)
+          except worker.RequestFailure as error:
+              if scenario == 'publish-response':
+                  assert state['posts']['mock-article']['state'] == 'pending'
+                  print('[MOCK ONLY] Ledger state pending; do not retry posting.', flush=True)
+              raise SystemExit(str(error)) from None
+          raise SystemExit('Mock did not trigger the expected error.')
+          PY
