@@ -2,6 +2,7 @@ import copy
 import hashlib
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -143,8 +144,14 @@ class InstagramPublishingTests(unittest.TestCase):
         self.graph.publish.assert_called_once_with('123')
         self.assertEqual(self.state['posts'][ARTICLE]['state'], 'published')
 
+    def fixture_site(self):
+        site = json.loads((assets.ROOT / assets.CONTENT).read_bytes())
+        for _, article in assets.indexed_articles(site).values():
+            article.pop('instagram', None)
+        return site
+
     def test_jpeg_manifest_contains_only_prepared_eligible_articles(self):
-        data = json.loads((assets.ROOT / assets.CONTENT).read_text(encoding='utf-8'))
+        data = self.fixture_site()
         first, second = data['journeys'][:2]
         first['instagram'] = {'enabled': True, 'photo_mode': 'manual', 'selected_photos': []}
         second['instagram'] = {'enabled': True, 'photo_mode': 'manual',
@@ -164,6 +171,55 @@ class InstagramPublishingTests(unittest.TestCase):
             with patch.object(worker, 'request', return_value=b'changed'):
                 with self.assertRaisesRegex(RuntimeError, 'does not match'):
                     worker.verify_assets(manifest, first['instagram_article_id'], first)
+
+    def test_completed_articles_are_excluded_and_other_states_keep_jpegs(self):
+        site = self.fixture_site()
+        articles = list(assets.indexed_articles(site).items())[:5]
+        statuses = ('published', 'manual', 'pending', 'retryable')
+        records = {key: {'state': state} for (key, _), state in zip(articles, statuses)}
+        for _, (_, article) in articles:
+            article['instagram'] = {'enabled': True, 'photo_mode': 'manual'}
+        payload = json.dumps({'baseline': COMMIT, 'posts': records}).encode()
+        with patch.object(assets.subprocess, 'run', return_value=Mock(stdout=payload)):
+            completed, timing = assets.load_completed_ids(COMMIT)
+        self.assertEqual(completed, {key for key, _ in articles[:2]})
+        self.assertEqual(timing['status'], 'ok')
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / 'photos'
+            assets.prepare(site, COMMIT, output, completed=completed, ledger_check=timing)
+            manifest = json.loads((output / 'manifest.json').read_bytes())
+            self.assertEqual(set(manifest['articles']), {key for key, _ in articles[2:]})
+            self.assertEqual(manifest['ledger_check']['excluded_articles'], 2)
+            self.assertEqual(len(list(output.glob('*.jpg'))), 3)
+
+    def test_invalid_or_unavailable_ledger_preserves_jpeg_generation(self):
+        outcomes = (
+            subprocess.TimeoutExpired('mock fetch', 3),
+            subprocess.CalledProcessError(1, 'mock fetch'),
+            b'{"baseline":',
+            json.dumps({'baseline': COMMIT, 'posts': []}).encode(),
+            json.dumps({'baseline': COMMIT, 'posts': {ARTICLE: {'state': 'unexpected'}}}).encode(),
+        )
+        for outcome in outcomes:
+            with self.subTest(outcome=type(outcome)):
+                effect = outcome if isinstance(outcome, Exception) else None
+                with patch.object(assets.subprocess, 'run', side_effect=effect,
+                                  return_value=Mock(stdout=outcome)) as fetch:
+                    completed, timing = assets.load_completed_ids(COMMIT)
+                self.assertEqual(completed, set())
+                self.assertEqual(timing['status'], 'fallback')
+                fetch.assert_called_once()
+                self.assertEqual(fetch.call_args.kwargs['timeout'], 3)
+
+        site = self.fixture_site()
+        article = site['journeys'][0]
+        article['instagram'] = {'enabled': True, 'photo_mode': 'manual'}
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / 'photos'
+            assets.prepare(site, COMMIT, output, completed=completed, ledger_check=timing)
+            manifest = json.loads((output / 'manifest.json').read_bytes())
+            self.assertIn(article['instagram_article_id'], manifest['articles'])
+            self.assertEqual(manifest['ledger_check']['excluded_articles'], 0)
 
 
 if __name__ == '__main__':

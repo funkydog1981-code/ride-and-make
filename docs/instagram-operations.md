@@ -9,9 +9,9 @@ GitHubリポジトリの **Settings → Secrets and variables → Actions** を�
 | 設定 | 用途 |
 |---|---|
 | Secret `INSTAGRAM_ACCESS_TOKEN` | `@funky_maguro` 用の統合ログインの無期限SUAT |
-| Variable `INSTAGRAM_POSTING_ENABLED` | 承認後に `true` で毎時の自動投稿。未設定または `false` で停止 |
-| Variable `INSTAGRAM_MANUAL_POSTING_ENABLED` | 承認した個別投稿を実行する間だけ `true` |
-| Variable `INSTAGRAM_HEALTHCHECK_ENABLED` | `true` で毎日05:41 JSTに接続と投稿権限を読み取り確認 |
+| Variable `INSTAGRAM_POSTING_ENABLED` | 本番運用値は `true`。毎時23分に候補を確認。未設定または `false` で停止 |
+| Variable `INSTAGRAM_MANUAL_POSTING_ENABLED` | 通常は `false`。承認した個別投稿を実行する間だけ `true` |
+| Variable `INSTAGRAM_HEALTHCHECK_ENABLED` | 本番運用値は `true`。毎日05:41 JSTに接続と投稿権限を読み取り確認 |
 
 ## 新規記事を自動投稿する
 
@@ -39,6 +39,12 @@ GitHubリポジトリの **Settings → Secrets and variables → Actions** を�
 ```
 
 出力先は毎回新しいフォルダーを指定し、生成された `index.html` で写真順、余白、キャプション、タグを確認します。本番公開後は [JPEGマニフェスト](https://resonant-fairy-4cc735.netlify.app/instagram-assets/manifest.json) に対象記事の固定IDと予定枚数があることも確認できます。
+
+## 投稿用JPEGの容量管理
+
+通常のNetlify本番ビルドは、公開の投稿台帳を認証なしで1回取得します。固定IDが `published` または `manual` の記事は、そのビルドからInstagram用JPEGの生成と公開マニフェストの対象外になります。未投稿・`pending`・`retryable` は、CMSのスイッチがオンなら生成します。投稿済み記事のスイッチはオンのままで運用でき、専用の追加デプロイは不要です。
+
+取得は最大約3秒で打ち切ります。取得失敗・JSON破損・想定外の形式の場合は、従来どおりオンの記事のJPEGを生成します。マニフェストの `ledger_check` で成否、照合時間、除外した記事数を確認できます。元画像、記事ページ、ローカルプレビュー、投稿台帳の二重投稿防止はこの処理と独立しています。古いデプロイに含まれるJPEGは、そのデプロイの保持期間中は残る場合があります。
 
 ## 過去記事を1件だけ投稿する
 
