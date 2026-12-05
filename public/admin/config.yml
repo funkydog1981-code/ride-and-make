@@ -132,15 +132,14 @@ collections:
                 widget: object
                 required: false
                 collapsed: true
+                default: {enabled: false, photo_mode: auto, selected_photos: []}
                 hint: トップ画像は自動で1枚目に設定されます。
                 fields:
                   - {label: Instagramにも投稿する, name: enabled, widget: boolean, default: false, required: false}
                   - label: 写真の選び方
                     name: photo_mode
                     widget: select
-                    required: false
                     default: auto
-                    hint: 未指定の場合も自動選択になります。
                     options:
                       - {label: 自動選択, value: auto}
                       - {label: 手動選択, value: manual}
