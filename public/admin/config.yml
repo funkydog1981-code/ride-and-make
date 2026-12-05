@@ -125,6 +125,44 @@ collections:
               - {label: 記事冒頭の見出し, name: intro_title, widget: text}
               - {label: 記事冒頭の紹介文, name: intro, widget: text}
               - {label: 記事本文, name: body, widget: markdown, hint: 通常は見出し・文章・画像をMarkdownで編集できます。既存の別府記事は元のレイアウトを維持するためHTMLを含みます。}
+              - &instagram_settings
+                label: Instagram投稿設定
+                name: instagram
+                widget: object
+                required: false
+                collapsed: true
+                hint: トップ画像は自動で1枚目に設定されます。
+                fields:
+                  - {label: Instagramにも投稿する, name: enabled, widget: boolean, default: false, required: false}
+                  - label: 写真の選び方
+                    name: photo_mode
+                    widget: select
+                    required: false
+                    default: auto
+                    hint: 未指定の場合も自動選択になります。
+                    options:
+                      - {label: 自動選択, value: auto}
+                      - {label: 手動選択, value: manual}
+                  - label: 手動選択の追加写真
+                    name: selected_photos
+                    widget: list
+                    required: false
+                    default: []
+                    min: 0
+                    max: 4
+                    label_singular: 写真
+                    hint: >-
+                      追加写真は最大4枚まで選択してください。
+                      本文に使用した既存画像をメディアライブラリから選び、投稿したい順に並べてください。
+                      5枚以上追加すると記事を保存できません。
+                      自動選択時もこの一覧は保存されます。
+                    field:
+                      label: 既存写真
+                      name: photo
+                      widget: image
+                      required: false
+                      choose_url: false
+                      media_library: {allow_multiple: false}
 
           - label: 道具とものづくり（記事）
             name: making_articles
@@ -149,3 +187,4 @@ collections:
                 name: making_info
                 widget: making_info
               - {label: 記事本文, name: body, widget: markdown, hint: 見出し・文章・画像・動画などを自由に記述します}
+              - *instagram_settings
