@@ -1,0 +1,127 @@
+name: Verify Tanba Instagram post
+
+on:
+  push:
+    branches: [codex/instagram-connection-check]
+    paths: [.github/workflows/instagram-result-check.yml]
+
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Install JPEG reader
+        run: python3 -m venv "$RUNNER_TEMP/ig-check" && "$RUNNER_TEMP/ig-check/bin/pip" -q install Pillow==11.3.0
+      - name: Read and verify the published Instagram post
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          "$RUNNER_TEMP/ig-check/bin/python" - <<'PY'
+          import hashlib
+          import http.client
+          import json
+          import math
+          import os
+          import re
+          import time
+          from io import BytesIO
+          from urllib.parse import urlsplit
+
+          from PIL import Image, ImageOps
+
+          SITE = 'https://resonant-fairy-4cc735.netlify.app'
+          REPO = 'https://api.github.com/repos/funkydog1981-code/ride-and-make'
+          GRAPH = 'https://graph.facebook.com/v27.0'
+          KEY = 'd5c0157d-6321-5eeb-ab59-d4b30fc5c116'
+          COMMIT = '75c18122c78044b6f50a102be3040d9537f94bf0'
+          token = os.environ.pop('INSTAGRAM_ACCESS_TOKEN', '')
+
+          def get(url, use_token=False):
+              parts = urlsplit(url)
+              if parts.scheme != 'https' or not parts.hostname or parts.username or parts.password or parts.port:
+                  raise ValueError('Unexpected HTTPS address.')
+              if use_token and parts.hostname != 'graph.facebook.com':
+                  raise ValueError('Invalid Graph API host.')
+              connection = http.client.HTTPSConnection(parts.hostname, timeout=15)
+              try:
+                  headers = {'User-Agent': 'ride-and-make-post-verification', 'Cache-Control': 'no-cache'}
+                  if use_token:
+                      headers['Authorization'] = 'Bearer ' + token
+                  connection.request('GET', parts.path + ('?' + parts.query if parts.query else ''), headers=headers)
+                  response = connection.getresponse()
+                  if response.status != 200:
+                      raise ValueError(f'Read request returned HTTP {response.status}.')
+                  body = response.read(8_000_001)
+                  if len(body) > 8_000_000:
+                      raise ValueError('Response exceeded size limit.')
+                  return body
+              finally:
+                  connection.close()
+
+          def pixels(data):
+              with Image.open(BytesIO(data)) as image:
+                  return tuple(ImageOps.exif_transpose(image).convert('RGB').resize(
+                      (48, 36), Image.Resampling.LANCZOS).tobytes())
+
+          def distance(a, b):
+              return math.sqrt(sum((x-y)**2 for x,y in zip(a,b,strict=True)) / len(a))
+
+          def verify():
+              if not token:
+                  raise ValueError('Instagram token is unavailable.')
+              ref = json.loads(get(REPO + f'/git/ref/heads/instagram-post-ledger?check={time.time_ns()}'))
+              sha = ref['object']['sha']
+              if not re.fullmatch('[a-f0-9]{40}', sha):
+                  raise ValueError('Invalid ledger commit.')
+              import base64
+              item = json.loads(get(REPO + '/contents/instagram-ledger.json?ref=' + sha))
+              post = json.loads(base64.b64decode(item['content']))['posts'][KEY]
+              if post['state'] != 'published' or post['commit'] != COMMIT or not re.fullmatch(r'\d+', post['media']):
+                  raise ValueError('Published Tanba ledger entry could not be verified.')
+              media = GRAPH + '/' + post['media']
+              details = json.loads(get(media + '?fields=permalink,caption,media_type', True))
+              permalink = details['permalink']
+              if not re.fullmatch(r'https://www\.instagram\.com/p/[A-Za-z0-9_-]+/?', permalink):
+                  raise ValueError('Unexpected Instagram permalink.')
+              print('Instagram permalink: ' + permalink, flush=True)
+              manifest = json.loads(get(SITE + '/instagram-assets/manifest.json'))
+              if manifest['commit'] != COMMIT:
+                  raise ValueError('Published source changed.')
+              expected = manifest['articles'][KEY]
+              if details['media_type'] != 'CAROUSEL_ALBUM' or details['caption'] != expected['caption']:
+                  raise ValueError('Caption or carousel type differs.')
+              print('Caption and hashtags: exact match.', flush=True)
+              children = json.loads(get(media + '/children?fields=id,media_type,media_url&limit=10', True))
+              if len(children['data']) != 5 or children.get('paging', {}).get('next'):
+                  raise ValueError('Expected exactly five Instagram photos.')
+              print('Instagram photos: 5.', flush=True)
+              originals = []
+              for digest in expected['photos']:
+                  if not re.fullmatch('[a-f0-9]{64}', digest):
+                      raise ValueError('Unexpected source image digest.')
+                  data = get(SITE + '/instagram-assets/' + digest + '.jpg')
+                  if hashlib.sha256(data).hexdigest() != digest:
+                      raise ValueError('Source image checksum differs.')
+                  originals.append(pixels(data))
+              for index, child in enumerate(children['data']):
+                  address = child['media_url']
+                  host = urlsplit(address).hostname or ''
+                  if child['media_type'] != 'IMAGE' or not host.endswith(('.cdninstagram.com', '.fbcdn.net', '.fbsbx.com')):
+                      raise ValueError('Unexpected Instagram image address or type.')
+                  photo = pixels(get(address))
+                  scores = sorted((distance(photo, original), order) for order, original in enumerate(originals))
+                  if scores[0][1] != index or scores[0][0] > 30 or scores[1][0] - scores[0][0] < 3:
+                      raise ValueError('Published photo order could not be confirmed.')
+              print('Instagram photo order: matches approved slots 1–5.', flush=True)
+
+          try:
+              verify()
+          except ValueError as error:
+              if type(error) is ValueError and re.fullmatch(r'[A-Za-z0-9 .-]+', str(error)):
+                  raise SystemExit(str(error)) from None
+              raise SystemExit('Verification failed on unexpected data.') from None
+          except Exception:
+              raise SystemExit('Verification failed on an API, network, or data error.') from None
+          PY
