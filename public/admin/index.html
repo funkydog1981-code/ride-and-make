@@ -35,7 +35,7 @@
     CMS.registerEventListener({
       name: 'preSave',
       handler: ({ entry }) => {
-        const data = entry.get('data');
+        let data = entry.get('data');
         if (entry.get('collection') !== 'site' || !data.has('making_articles')) {
           return data;
         }
@@ -61,6 +61,13 @@
           seen.set(slug, index);
         });
 
+        for (const group of ['journeys', 'making_articles']) {
+          const items = data.get(group);
+          if (items) {
+            data = data.set(group, items.map(article => article.get('instagram_article_id')
+              ? article : article.set('instagram_article_id', crypto.randomUUID())));
+          }
+        }
         return data;
       }
     });

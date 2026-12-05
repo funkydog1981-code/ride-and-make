@@ -160,7 +160,12 @@ def optimize_site(root, public, output):
         page = file.read_text(encoding='utf-8')
         sources.update(unquote(x.split('?')[0].split('#')[0]) for x in ASSET.findall(page))
         References().feed(page)
-    sources.update(unquote(x.split('?')[0].split('#')[0]) for x in ASSET.findall((output / 'content/site.json').read_text(encoding='utf-8')))
+    site = json.loads((output / 'content/site.json').read_text(encoding='utf-8'))
+    for group in ('journeys', 'making_articles'):
+        for article in site.get(group, []):
+            article.pop('instagram', None)
+    sources.update(unquote(x.split('?')[0].split('#')[0])
+                   for x in ASSET.findall(json.dumps(site, ensure_ascii=False)))
     # メタ情報・構造化データで実際に使うローカル画像だけOGPを用意する。
     social_sources = set()
     for file in output.rglob('*.html'):

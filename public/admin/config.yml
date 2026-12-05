@@ -125,6 +125,7 @@ collections:
               - {label: 記事冒頭の見出し, name: intro_title, widget: text}
               - {label: 記事冒頭の紹介文, name: intro, widget: text}
               - {label: 記事本文, name: body, widget: markdown, hint: 通常は見出し・文章・画像をMarkdownで編集できます。既存の別府記事は元のレイアウトを維持するためHTMLを含みます。}
+              - {label: 投稿台帳用ID, name: instagram_article_id, widget: hidden, required: false}
               - &instagram_settings
                 label: Instagram投稿設定
                 name: instagram
@@ -188,3 +189,4 @@ collections:
                 widget: making_info
               - {label: 記事本文, name: body, widget: markdown, hint: 見出し・文章・画像・動画などを自由に記述します}
               - *instagram_settings
+              - {label: 投稿台帳用ID, name: instagram_article_id, widget: hidden, required: false}

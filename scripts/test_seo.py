@@ -692,6 +692,15 @@ class CMSBuildTests(unittest.TestCase):
     def save(self, data):
         (self.fixture / 'public/content/site.json').write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
 
+    def test_instagram_only_invalid_photo_does_not_block_publication(self):
+        data = copy.deepcopy(self.original)
+        article = data['journeys'][0]
+        article['instagram'] = {'enabled': True, 'photo_mode': 'manual',
+                                'selected_photos': ['/assets/uploads/missing-instagram-only.jpg']}
+        self.save(data)
+        self.build()
+        self.assertIn(article['title'], self.output('journeys/beppu/index.html'))
+
     def build(self, success=True):
         result = subprocess.run([sys.executable, '-B', str(self.fixture / 'scripts/build_seo.py')], cwd=self.fixture,
                                 capture_output=True, encoding='utf-8', env={**os.environ, 'PYTHONUTF8': '1', 'IMAGE_CACHE_DIR': str(ROOT / '.image-cache')}, timeout=240)

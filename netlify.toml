@@ -1,5 +1,5 @@
 [build]
-  command = "python3 -B scripts/build_seo.py && python3 -B scripts/test_seo.py SEOTests NavigationLogicTests"
+  command = "python3 -B scripts/build_seo.py && python3 -B scripts/test_seo.py SEOTests NavigationLogicTests && (python3 -B scripts/instagram_assets.py || echo 'Instagram asset preparation failed; site deployment continues.')"
   publish = "_site"
 
 [build.environment]

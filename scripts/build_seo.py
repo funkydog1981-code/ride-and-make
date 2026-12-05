@@ -58,7 +58,8 @@ def validate_images(data):
     def visit(value, key=''):
         if isinstance(value, dict):
             for k, v in value.items():
-                visit(v, k)
+                if k != 'selected_photos' or key != 'instagram':
+                    visit(v, k)
         elif isinstance(value, list):
             for v in value:
                 visit(v, key)
