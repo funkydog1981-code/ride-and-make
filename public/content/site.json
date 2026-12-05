@@ -191,7 +191,7 @@
       "image_alt": "白い自作アダプターと黒いGoPROマウントを、ボルトで接続した側面",
       "summary": "サドルバッグと干渉して使えなかったリアビューレーダーの純正マウント。3Dプリンターで専用アダプターを自作し、キャットアイ製フックとGoPROマウントを接続しました。寸法調整の工夫と、実走で分かった脱落の課題を紹介します。",
       "instagram_article_id": "b7abbbe7-566d-5977-ae75-6c14d87cc399",
-      "instagram": {"enabled": false, "photo_mode": "auto"},
+      "instagram": {"enabled": true, "photo_mode": "auto"},
       "slug": "saddlebag-radar-adapter",
       "date": "2026-11-14",
       "hero_image": "/assets/uploads/アダプターとGoPROマウントの接続のみ.JPG",
