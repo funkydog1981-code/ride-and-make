@@ -1,4 +1,4 @@
-name: Verify Tanba Instagram post
+name: Verify radar adapter Instagram post
 
 on:
   push:
@@ -34,8 +34,8 @@ jobs:
           SITE = 'https://resonant-fairy-4cc735.netlify.app'
           REPO = 'https://api.github.com/repos/funkydog1981-code/ride-and-make'
           GRAPH = 'https://graph.facebook.com/v27.0'
-          KEY = 'd5c0157d-6321-5eeb-ab59-d4b30fc5c116'
-          COMMIT = '75c18122c78044b6f50a102be3040d9537f94bf0'
+          KEY = 'b7abbbe7-566d-5977-ae75-6c14d87cc399'
+          COMMIT = 'df951c54c4b199c5460901c82b729ce95bd6d6b0'
           token = os.environ.pop('INSTAGRAM_ACCESS_TOKEN', '')
 
           def get(url, use_token=False):
@@ -79,7 +79,7 @@ jobs:
               item = json.loads(get(REPO + '/contents/instagram-ledger.json?ref=' + sha))
               post = json.loads(base64.b64decode(item['content']))['posts'][KEY]
               if post['state'] != 'published' or post['commit'] != COMMIT or not re.fullmatch(r'\d+', post['media']):
-                  raise ValueError('Published Tanba ledger entry could not be verified.')
+                  raise ValueError('Published radar adapter ledger entry could not be verified.')
               media = GRAPH + '/' + post['media']
               details = json.loads(get(media + '?fields=permalink,caption,media_type', True))
               permalink = details['permalink']
