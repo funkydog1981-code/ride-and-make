@@ -1,0 +1,88 @@
+name: Instagram read-only connection check
+
+on:
+  push:
+    branches: [codex/instagram-connection-check]
+    paths: [.github/workflows/instagram-connection-check.yml]
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify the assigned Instagram account
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import http.client
+          import json
+          import os
+
+          EXPECTED_ID = "17841476039332021"
+          EXPECTED_USERNAME = "funky_maguro"
+
+          def report(message):
+              print(message)
+              summary = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary:
+                  with open(summary, "a", encoding="utf-8") as output:
+                      output.write(message + "\n")
+
+          def fail(message):
+              report("FAIL: " + message)
+              raise SystemExit(1)
+
+          token = os.environ.pop("INSTAGRAM_ACCESS_TOKEN", "")
+          if not token or not token.isascii() or any(char.isspace() for char in token):
+              fail("INSTAGRAM_ACCESS_TOKEN is missing or malformed.")
+
+          connection = http.client.HTTPSConnection("graph.facebook.com", timeout=15)
+          try:
+              connection.request(
+                  "GET", "/v27.0/me/assigned_instagram_accounts?fields=id,username&limit=2",
+                  headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
+              )
+              response = connection.getresponse()
+              status = response.status
+              body = response.read(65537)
+          except (OSError, ValueError, http.client.HTTPException):
+              fail("Graph API request failed before a response could be read.")
+          finally:
+              connection.close()
+
+          if len(body) > 65536:
+              fail("Graph API response exceeded the expected size.")
+          try:
+              payload = json.loads(body)
+          except (ValueError, UnicodeError):
+              fail(f"Graph API returned HTTP {status} without a JSON response.")
+          if not isinstance(payload, dict):
+              fail("Graph API response did not contain an object.")
+          if status != 200 or "error" in payload:
+              error = payload.get("error")
+              codes = ""
+              if isinstance(error, dict):
+                  for field in ("code", "error_subcode"):
+                      value = error.get(field)
+                      if type(value) is int:
+                          codes += f", {field}={value}"
+              fail(f"Graph API returned HTTP {status}{codes}.")
+
+          report("PASS: Meta accepted the token for the read-only request.")
+          accounts = payload.get("data")
+          paging = payload.get("paging", {})
+          if not isinstance(accounts, list) or not isinstance(paging, dict):
+              fail("Assigned accounts response had an unexpected format.")
+          if len(accounts) != 1 or paging.get("next"):
+              fail("Expected exactly one assigned Instagram account.")
+          account = accounts[0]
+          if not isinstance(account, dict) or account.get("id") != EXPECTED_ID:
+              fail("The assigned Instagram account ID did not match.")
+          if account.get("username") != EXPECTED_USERNAME:
+              fail("The assigned Instagram username did not match.")
+          report(f"PASS: Assigned account is @{EXPECTED_USERNAME} ({EXPECTED_ID}).")
+          report("Permission scopes and expiration: verify in Meta Access Token Debugger.")
+          PY
