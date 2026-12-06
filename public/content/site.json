@@ -82,12 +82,15 @@
       "image_alt": "やまなみハイウェイ展望台から広がる高原と山並み",
       "intro_title": "景色も、あの昼ごはんも。\n一つに絞れない、旅の記憶。",
       "summary": "大阪から海を渡り、狭霧台、長者原、牧ノ戸峠へ。帰りは大分から神戸へ向かう、船中2泊・現地1日の旅。",
-      "instagram_article_id": "e80a9fc7-8416-56ba-9318-f7c6c28c49a2",
-      "instagram": {"enabled": false, "photo_mode": "auto"},
       "slug": "beppu",
       "article_date_label": "2026.08.22 — 08.24　｜　一人旅",
       "intro": "狭霧台の景色、九重連山、牧ノ戸峠の先に広がる眺め。大阪からフェリーで渡った九州で、景色も食事も忘れられない一日になりました。",
       "date": "2026-08-22",
+      "instagram_article_id": "e80a9fc7-8416-56ba-9318-f7c6c28c49a2",
+      "instagram": {
+        "enabled": false,
+        "photo_mode": "auto"
+      },
       "region": "別府",
       "hero_tag": "大分 / フェリー × ロードバイク",
       "distance": "98.6 km",
@@ -105,12 +108,15 @@
       "image_alt": "美しい清住のコスモス",
       "intro_title": "コスモスに包まれ、ご当地グルメを味わう秋の一日。",
       "summary": "清住コスモス園の花景色、親子丼や栗最中、ジェラートを楽しみながら丹波を走った秋のライド記録。",
-      "instagram_article_id": "d5c0157d-6321-5eeb-ab59-d4b30fc5c116",
-      "instagram": {"enabled": true, "photo_mode": "auto"},
       "slug": "tanba-kuromame-ride",
       "article_date_label": "2026.10.18　｜　グループライド",
       "intro": "清住コスモス園の花景色から、親子丼、栗最中、ジェラートまで。丹波の秋を楽しんだライドの記録です",
       "date": "2026-10-18",
+      "instagram_article_id": "d5c0157d-6321-5eeb-ab59-d4b30fc5c116",
+      "instagram": {
+        "enabled": true,
+        "photo_mode": "auto"
+      },
       "region": "丹波",
       "hero_tag": "丹波 / ロードバイク",
       "distance": "91.61 km",
@@ -128,11 +134,14 @@
       "image_alt": "美しい紅葉とともに",
       "intro_title": "紅葉をめぐる岬町ライド。深日に見つけた絶品ラザニア",
       "summary": "南大阪・岬町をめぐる92kmのソロライド。いきいきパークみさきの紅葉や海岸線の景色を楽しみ、深日で見つけたイタリアンでは熱々の絶品ラザニアに出会いました。一方、近畿自然歩道ではぬかるみに苦戦。秋の景色とグルメ、実走で分かったルートの注意点を紹介します。",
-      "instagram_article_id": "2f426393-374d-5d52-99bb-b07eb9d2f40d",
-      "instagram": {"enabled": false, "photo_mode": "auto"},
       "slug": "misaki-cho-ride",
       "intro": "秋晴れの日曜日。今回の目的は、岬町にある「いきいきパークみさき」の紅葉を見に行くこと。\n海岸線を走り、ヨットハーバーに立ち寄り、途中でおいしいランチを楽しみながら、南大阪から和歌山方面をぐるっと巡ってきました。紅葉は場所によって少し早いところもありましたが、見ごろを迎えている木々もあり、秋らしい景色を楽しめました。そして、今回のライドでもうひとつ印象に残ったのが、深日で出会ったイタリアンのお店。思いがけず、とてもおいしいラザニアに出会うことができました。一方で、近畿自然歩道では予想外の押し歩きも。景色やグルメだけでなく、実際に走って分かったルートの注意点も紹介します。",
       "date": "2026-11-01",
+      "instagram_article_id": "2f426393-374d-5d52-99bb-b07eb9d2f40d",
+      "instagram": {
+        "enabled": false,
+        "photo_mode": "auto"
+      },
       "region": "南大阪・岬町",
       "distance": "92.96 km",
       "hero_image": "/assets/uploads/いきいきパーク・ロードバイク写真・紅葉とともに.jpg",
@@ -146,17 +155,49 @@
       "image_alt": "紅葉のグラデーション",
       "intro_title": "緑と赤が重なる、岸和田の秋",
       "summary": "青葉と赤い葉のグラデーションが美しい神於寺へ。短く急な坂に挑み、蜻蛉池公園周辺の紅葉した街路樹を楽しんだ岸和田のソロライド。",
-      "instagram_article_id": "8ba8974e-00f5-5f7d-b213-d8f48cfc7b87",
-      "instagram": {"enabled": false, "photo_mode": "auto"},
       "slug": "jinnoji-autumn-ride",
       "intro": "神於寺では、青葉と赤い紅葉が織りなすグラデーションに出会いました。短いながら10％を超える急坂を登り、神於山横の林道方面を経て蜻蛉池公園へ。街路樹が色づく、車の少ない道も楽しんだ秋のソロライドです。",
       "date": "2026-11-23",
+      "instagram_article_id": "8ba8974e-00f5-5f7d-b213-d8f48cfc7b87",
+      "instagram": {
+        "enabled": false,
+        "photo_mode": "auto"
+      },
       "region": "岸和田",
       "distance": "20.53 km",
       "hero_image": "/assets/uploads/神於寺紅葉1.jpg",
       "title": "神於寺紅葉狩りライド｜岸和田の秋を走る",
       "ascent": "297 m",
       "image": "/assets/uploads/神於寺紅葉1.jpg"
+    },
+    {
+      "hero_image_alt": "延命寺のもみじのじゅうたん",
+      "period": "2026.11",
+      "body": "AUTUMN RIDE\n\n## 紅葉を求めて河内長野へ\n\n河内長野周辺にはたくさんのお寺があります。紅葉のきれいな場所を調べ、今回はまだ訪れたことのないお寺を中心に、車通りの少ない道を縫うように走ることにしました。\n\n仲間4人でのグループライド。私は自宅からすべて自走です。ほかのメンバーは輪行にて河内長野駅に集合。天気は曇りで、気温も10度以下と低く、途中の西恩寺からの下りでほんの少し雨も降りました。\n\n- - -\n\nTEMPLE TOUR\n\n## 延命寺から始まる紅葉巡り\n\n### 延命寺・奥河内もみじ公園\n\n最初に訪れたのは延命寺と奥河内もみじ公園。樹齢1,000年以上の大かえでのある由緒あるお寺です。河内長野駅から国道310号線を進み、石見川沿いに右折して、河内長野千早城跡線を左折して向かいます。境内や公園の紅葉はある程度落葉して、色も鮮やかさを失いつつありましたが紅葉のじゅうたんが美しく、十分に楽しめました。\n\n![延命寺_紅葉のじゅうたんの敷かれた階段](/assets/uploads/延命寺_紅葉のじゅうたんの敷かれた階段.JPG \"延命寺_紅葉のじゅうたんの敷かれた階段\")\n\n![延命寺大楓](/assets/uploads/延命寺大楓.JPG \"延命寺大楓\")\n\n![延命寺すいれん池](/assets/uploads/延命寺すいれん池.JPG \"延命寺すいれん池\")\n\n![延命寺石と紅葉](/assets/uploads/延命寺石と紅葉.JPG \"延命寺石と紅葉\")\n\n![延命寺紅葉のじゅうたん](/assets/uploads/延命寺紅葉のじゅうたん.JPG \"延命寺紅葉のじゅうたん\")\n\n![延命寺_仏像](/assets/uploads/延命寺_仏像.JPG \"延命寺_仏像\")\n\n![延命寺紅葉のじゅうたんと仏像](/assets/uploads/延命寺紅葉のじゅうたんと仏像.JPG \"延命寺紅葉のじゅうたんと仏像\")\n\n- - -\n\n### 清水地蔵寺\n\n続いて清水地蔵寺へは千早口方面に南河内グリーンロードを進みます。車通りも少なく、信号もほぼない道ですが、なかなかのアップダウン。時折道路沿いに現れる真っ赤な紅葉も楽しみながら気持ちよく走ります。\n\n清水地蔵寺は常時解放されているお寺ではないので、入口にある大きな紅葉を楽しませてもらいました。ここの紅葉はまさに見ごろで真っ赤でした。\n\n![地蔵寺石碑](/assets/uploads/地蔵寺石碑.JPG \"地蔵寺石碑\")\n\n![地蔵寺紅葉](/assets/uploads/地蔵寺紅葉.JPG \"地蔵寺紅葉\")\n\n![地蔵寺手持ちの紅葉](/assets/uploads/地蔵寺手持ちの紅葉.JPG \"地蔵寺手持ちの紅葉\")\n\n- - -\n\n### 亀寳山 西恩寺\n\n次に訪れたのは亀寳山 西恩寺。南河内グリーンロードを登り返してたどり着きます。\n何もない道沿いに突如開けた大きなお寺が現れ、紅葉が素晴らしいので、この時期は知っていて見逃すことはないでしょう。山の中の自転車屋さんHODGE x PODGE（ホッジポッジ）さんのすぐ近くです。\n\n![西恩寺入口](/assets/uploads/西恩寺入口.JPG \"西恩寺入口\")\n\n![西恩寺の門にいる狛犬](/assets/uploads/西恩寺の門にいる狛犬.jpg \"西恩寺の門にいる狛犬\")\n\n![西恩寺大瓦](/assets/uploads/西恩寺大瓦.JPG \"西恩寺大瓦\")\n\n![西恩寺のもみじ](/assets/uploads/西恩寺のもみじ.JPG \"西恩寺のもみじ\")\n\n![西恩寺紅葉](/assets/uploads/西恩寺紅葉.JPG \"西恩寺紅葉\")\n\n![西恩寺紅葉のじゅうたん](/assets/uploads/西恩寺紅葉のじゅうたん.JPG \"西恩寺紅葉のじゅうたん\")\n\n![西恩寺帰り道](/assets/uploads/西恩寺帰り道.jpg \"西恩寺帰り道\")\n\n- - -\n\n### 楠妣庵観音寺\n\n西恩寺から出発するとほんの少し雨がぱらついてきました。急いで東阪三日市線を下り、\n次の目的地である楠妣庵観音寺へと向かいました。ここはほかのお寺とは違い黄色い紅葉を楽しめました。\n\n![観音寺黄色のじゅうたん](/assets/uploads/観音寺黄色のじゅうたん.JPG \"観音寺黄色のじゅうたん\")\n\n- - -\n\nSURPRISE\n\n## 道端でまさかのヤギに遭遇\n\n楠妣庵観音寺からランチへ向かう途中、道路脇に突如ヤギを発見。お寺巡りの途中で、思いがけない出会いがありました。\n\n![ヤギに遭遇](/assets/uploads/ヤギに遭遇.jpg \"ヤギに遭遇\")\n\n- - -\n\nLUNCH\n\n## 冷えた体に染み渡る長崎風チャンポン\n\nランチはGoogleMapの口コミを見て気になっていた中華料理店「りゅうたん」へ。次々とお客さんがやってくる繁盛店のようでしたが、今回は4人でも運よくそれほど待たずに入れました。\n\nメニュー表には単品料理が並び、ランチは壁に貼られたメニューから選ぶスタイル。気温が低く体が冷え切っていたので、長崎風チャンポンセットを注文しました。ご飯、唐揚げ、チャンポン麺がセットで1,200円。ボリューム満点でコスパも抜群です。\n\n![りゅうたんらんちちゃんぽんめん](/assets/uploads/りゅうたんらんちちゃんぽんめん.JPG \"りゅうたんらんち　ちゃんぽんめん\")\n\n![りゅうたんランチ唐揚げ](/assets/uploads/りゅうたんランチ唐揚げ.JPG \"りゅうたんランチ　唐揚げ\")\n\n味は中華にしては濃すぎず薄すぎず、ちょうどよい加減。温かいチャンポンが冷えた体に染み渡りました。他のメンバーの料理もおいしそうで、また寄りたいお店です。\n\n駐車場は2台分と狭く、外環状線に面しているため車の出入りはしにくそうでしたが、今回は自転車での訪問だったので気になりませんでした。\n\n- - -\n\nBAMBOO ROAD\n\n## 予想外の竹林の林道\n\nランチを終え、天野金剛寺へ向かう途中で、予想していなかった竹林の林道を下ることに。ロードバイクで進めるのか！？と思うような道だったので、慎重に進みました。\n\n![予想外の竹林](/assets/uploads/予想外の竹林.jpg \"予想外の竹林の場所\")\n\n![竹林林道](/assets/uploads/竹林林道.jpg \"竹林林道\")\n\n- - -\n\nFINAL TEMPLE\n\n## 最後は天野山金剛寺へ\n\n最後の立ち寄り先は天野山金剛寺。何度も前は通ったことはあるものの、中の伽藍に入ったことのないお寺でした。敷地内に天野川が流れており、その川沿いにも紅葉があって美しい景観です。\n奥にある金堂には、木造大日如来坐像、木造不動明王坐像、木造降三世明王坐像の3体の国宝があり、とても見ごたえがあります。\n今回のお寺巡りでは、各所の素晴らしいもみじを楽しむことができました。\n\n![金剛寺大門](/assets/uploads/金剛寺大門.JPG \"金剛寺大門\")\n\n![金剛寺天の川と紅葉](/assets/uploads/金剛寺天の川と紅葉.JPG \"金剛寺天の川と紅葉\")\n\n![金剛寺石畳と紅葉](/assets/uploads/金剛寺石畳と紅葉.JPG \"金剛寺石畳と紅葉\")\n\n![金剛寺紅葉](/assets/uploads/金剛寺紅葉.JPG \"金剛寺紅葉\")\n\n![金剛寺紅葉とバイク](/assets/uploads/金剛寺紅葉とバイク.JPG \"金剛寺紅葉とバイク\")\n\n- - -\n\nLOOK BACK\n\n## 紅葉ゆるポタライドのつもりが、意外なヒルクライムに\n\n今回のルートは車通りが少なく、とても走りやすい道が中心でした。ただ、平坦な区間はほとんどなく、上るか下るかの繰り返し。81.63kmに対して獲得標高は1,431mと、想定以上に上るライドになりました。\n\n気温は10度以下で、下りではかなり体が冷えました。晩秋の寺巡りでは、坂道だけでなく下りの寒さにも注意したいところです。\n\n- - -\n\nRIDE MOVIE\n\n## ライドの動画\n\n<div class=\"video-container\"><iframe src=\"https://www.youtube.com/embed/m4T6lQgzZgw\" title=\"YouTube video player\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe></div>\n\n- - -\n\nRIDE DATA / GPX\n\n## 走った道を、記録から。\n\n走行距離：81.63 km\\\n獲得標高：1,431 m\n\n<div class=\"strava-embed-placeholder\" data-embed-type=\"activity\" data-embed-id=\"21161630794\" data-style=\"standard\" data-from-embed=\"false\" data-token=\"p3kWL6Foplm8HOfdr07l9UVGVdwfo8vRFk54c1S1hF0\"></div>",
+      "ride_category": "日帰りグループライド",
+      "image_alt": "延命寺のもみじのじゅうたん",
+      "intro_title": "紅葉をつなぐ道は、坂道だらけ。",
+      "summary": "河内長野周辺の5つのお寺を巡る紅葉ライド。車通りの少ない道、竹林の林道、ヤギとの遭遇と温かい中華ランチを楽しんだ81.63kmの記録。",
+      "slug": "kawachinagano-autumn",
+      "intro": "紅葉を求めて、仲間4人で河内長野周辺のお寺を巡りました。車通りの少ない道をつなぎながら、延命寺から天野山金剛寺へ。予想外の坂道や竹林の林道、ヤギとの遭遇、温かい中華ランチも楽しんだ晩秋のライドです。",
+      "date": "2026-11-29",
+      "instagram_article_id": "ed70f424-1bef-4619-99e9-baf7159d1400",
+      "instagram": {
+        "enabled": true,
+        "photo_mode": "manual",
+        "selected_photos": [
+          "/assets/uploads/延命寺石と紅葉.JPG",
+          "/assets/uploads/地蔵寺紅葉.JPG",
+          "/assets/uploads/地蔵寺手持ちの紅葉.JPG",
+          "/assets/uploads/金剛寺紅葉とバイク.JPG"
+        ]
+      },
+      "region": "河内長野",
+      "distance": "81.63 km",
+      "hero_image": "/assets/uploads/延命寺紅葉のじゅうたん.JPG",
+      "title": "河内長野紅葉寺巡り｜坂道と晩秋の81km",
+      "ascent": "1,431 m",
+      "image": "/assets/uploads/延命寺紅葉のじゅうたん.JPG"
     }
   ],
   "making_articles": [
@@ -190,10 +231,13 @@
       "body": "## サドルバッグを使うと、純正マウントが取り付けられない\n\nリアビューレーダーに付属していたのは、サドルレールに取り付けるタイプのマウント。しかし、普段からサドルバッグをよく使うため、両者が干渉してしまい、そのままでは使えませんでした。\n![リアビューレーダーに付属していた、黒いサドルレール用マウント](/assets/uploads/付属のサドルレールマウント.JPG)\nそこで考えたのが、**サドルバッグ自体にレーダーを取り付ける方法**。手持ちのキャットアイ製サドルバッグフックを活用し、レーダー側のGoPROマウントと接続する専用アダプターを3Dプリンターで作ることにしました。\n![CATEYEの刻印がある黒いサドルバッグフック](/assets/uploads/キャットアイ製サドルバッグフック.JPG)\n\n- - -\n\n## 既存のパーツをつなぐアダプターを設計\n\n今回のポイントは、キャットアイ製サドルバッグフックとGoPROマウントをつなぎ、強度も確保することです。\n\nサドルバッグフックとの接続部分には、外れ止めのための切り欠きを設けました。また、GoPROマウントとの接続寸法も合わせる必要があり、この調整には苦労しました。\n![白い自作アダプターの板に設けた、サドルバッグフック用の切り欠き](/assets/uploads/アダプターのサドルバッグフック用の切り欠き.JPG)\n\n- - -\n\n## きつすぎた接続部を寸法調整\n\n最初は寸法を測りながらアダプターを作りましたが、GoPRO規格の取り付け部分をきっちり作りすぎたため、接続がかなりきつい状態になってしまいました。\n\nそこで寸法を調整。最終的には、スムーズに取り付けられる状態に改善できました。\n![白い自作アダプターと黒いGoPROマウントを、ボルトで接続した側面](/assets/uploads/アダプターとGoPROマウントの接続のみ.JPG)\n![赤と黒のレーダーに、白いアダプターと黒いマウント・フックを組み付けた状態](/assets/uploads/レーダー、アダプター、GoPROマウント、サドルバッグフックの取り付け状態.JPG)\n\n- - -\n\n## 取り付けは良好。でも走行中に課題が\n\n完成したアダプターは、サドルバッグフックとGoPROマウントの組み合わせがうまく決まりました。平たんな道で使う分には問題ありません。\n![黄色いロードバイクのサドルバッグ背面に取り付けた、赤と黒のリアビューレーダー](/assets/uploads/サドルバッグへの取り付け写真.png)\n\nところが、**大きめの段差などで衝撃が加わると、レーダーの重さによってサドルバッグフックごとバッグから外れてしまう**ことがありました。レーダーが割と重いので、衝撃で上に跳ね上がるのが原因です。\n\nアダプター同士の接続がうまくできても、サドルバッグへの固定まで含めて考える必要があると分かりました。現状では脱落の課題が残っており、衝撃を受ける場面でも安心して使える状態とは言えません。\n\n- - -\n\n## まとめ：形にはなったが、固定方法は今後の課題\n\n3Dプリンターを使い、手持ちのパーツとリアビューレーダーをつなぐアダプターを作ることができました。接続寸法の調整によって、取り付けやすさも改善できています。\n\n一方、走行時の衝撃でサドルバッグフックごと外れる問題は未解決です。完成したことと、実走で安心して使えることは別。今回の制作では、その違いもはっきりしました。\n次回はこの問題点を解決できる治具を作っていきたいと思います。\n\n<div class=\"product-card\">\n<img src=\"/assets/uploads/igpsport-sr-mini.jpg\" alt=\"iGPSPORT SR Mini 自転車用リアレーダー\">\n<figure class=\"product-card__body\">\n<h3>iGPSPORT SR Mini</h3>\n<p class=\"product-card__description\">私が使っている後方から接近する車両を検知する、自転車用リアレーダーです。車通りの少ない場所での安全性の確保に大きく役立ちます。</p>\n<p><a href=\"https://hb.afl.rakuten.co.jp/ichiba/59decf02.bfdd300a.59decf03.598e358b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Figpsport%2Fsrmini-jp%2F&amp;link_type=text&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"word-wrap:break-word;\">iGPSPORT SR Miniを楽天市場で見る</a></p>\n</figure>\n</div>",
       "image_alt": "白い自作アダプターと黒いGoPROマウントを、ボルトで接続した側面",
       "summary": "サドルバッグと干渉して使えなかったリアビューレーダーの純正マウント。3Dプリンターで専用アダプターを自作し、キャットアイ製フックとGoPROマウントを接続しました。寸法調整の工夫と、実走で分かった脱落の課題を紹介します。",
-      "instagram_article_id": "b7abbbe7-566d-5977-ae75-6c14d87cc399",
-      "instagram": {"enabled": true, "photo_mode": "auto"},
       "slug": "saddlebag-radar-adapter",
       "date": "2026-11-14",
+      "instagram_article_id": "b7abbbe7-566d-5977-ae75-6c14d87cc399",
+      "instagram": {
+        "enabled": true,
+        "photo_mode": "auto"
+      },
       "hero_image": "/assets/uploads/アダプターとGoPROマウントの接続のみ.JPG",
       "title": "サドルバッグにもレーダーを！3Dプリンターで自作",
       "image": "/assets/uploads/アダプターとGoPROマウントの接続のみ.JPG"
@@ -228,10 +272,13 @@
       "body": "## うまくいったはずの固定方法に、思わぬ弱点\n\n以前制作したリアビューレーダー用アダプターで、サドルバッグへの取り付け自体はうまくいっていました。しかし、強い衝撃を受けると、レーダーがサドルバッグのクリップごと外れてしまう問題が残っていました。\n\nそこで、クリップが外れるのを防ぐための治具を3Dプリンターで自作することにしました。\n![サドルバッグの背面にフックで取り付けた、治具追加前のリアビューレーダー](/assets/uploads/治具取り付け前.JPG)\n大きな衝撃を受けると上方向に飛び出しちゃう…\n\n- - -\n\n## 初号機は、まっすぐな板状に\n\n最初に作ったのは、まっすぐな板状の治具。取り付けて試乗したところ、概ね問題がなかったため、そのまま約1か月使い続けました。\n![レーダー取り付け部のフック上部に、平らな白い初号機の治具を重ねた状態](/assets/uploads/初号機・取り付け前.JPG)\\\nなんかうまくいきそうな予感…\n![初号機の白い治具を使い、サドルバッグに取り付けたリアビューレーダー](/assets/uploads/初号機・取り付け状態.JPG)\n\nところが、大きめの段差を越えた際にレーダーが再び外れてしまいました。クリップが治具に引っかかる部分が少なく、衝撃で治具を乗り越えてしまったようです。\n\n普段の走行では問題がなくても、大きな衝撃には耐えられない。初号機の弱点がはっきりしました。\n\n- - -\n\n## 先端を90°曲げて、引っかかりを増やす\n\n改善策は、治具の先端を90°曲げた形に再設計すること。クリップが引っかかる部分を大きくして、乗り越えて外れるのを防ぐ狙いです。\n![先端を曲げた白い改良版治具を、レーダー取り付け部に組み合わせた状態](/assets/uploads/改良版・取り付け前.JPG)\n![先端を曲げた白い改良版治具と、サドルバッグ背面に取り付けたリアビューレーダー](/assets/uploads/改良版・取り付け状態.JPG)\n![サドルバッグのフック上部を押さえる、先端を曲げた白い改良版治具の拡大写真](/assets/uploads/改良版・拡大写真.JPG)\n拡大したところを見ると、引っ掛かりが大きくなっていることが確認できます。\n\n- - -\n\n## 改良後の使用感と、これから\n\n先端を曲げた改良版にしてから外れることがなくなりました。初号機では足りなかった「引っかかり」を増やすことが、今回の改善につながったようです。\n\nただし、あらゆる段差や衝撃で外れないと確認できたわけではありません。走行前の固定確認は引き続き必要です。\n\n一度作って終わりではなく、実際に使って問題を見つけ、形を変えて試す。そんな試行錯誤も、自作パーツの面白さだと感じる制作でした。\n\n<div class=\"product-card\">\n<img src=\"/assets/uploads/igpsport-sr-mini.jpg\" alt=\"iGPSPORT SR Mini 自転車用リアレーダー\">\n<figure class=\"product-card__body\">\n<h3>iGPSPORT SR Mini</h3>\n<p class=\"product-card__description\">私が使っている後方から接近する車両を検知する、自転車用リアレーダーです。車通りの少ない場所での安全性の確保に大きく役立ちます。</p>\n<p><a href=\"https://hb.afl.rakuten.co.jp/ichiba/59decf02.bfdd300a.59decf03.598e358b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Figpsport%2Fsrmini-jp%2F&amp;link_type=text&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"word-wrap:break-word;\">iGPSPORT SR Miniを楽天市場で見る</a></p>\n</figure>\n</div>",
       "image_alt": "先端を曲げた白い改良版治具と、サドルバッグ背面に取り付けたリアビューレーダー",
       "summary": "サドルバッグに取り付けたリアビューレーダーが、強い衝撃でクリップごと外れてしまう。3Dプリンターで外れ防止治具を自作し、初号機を約1か月使用した後の脱落をきっかけに、先端を90°曲げて改良した過程を紹介します。",
-      "instagram_article_id": "5a1ea10e-2f16-577a-8cdf-50b13a794dd2",
-      "instagram": {"enabled": false, "photo_mode": "auto"},
       "slug": "rear-radar-retention-clip",
       "date": "2026-11-15",
+      "instagram_article_id": "5a1ea10e-2f16-577a-8cdf-50b13a794dd2",
+      "instagram": {
+        "enabled": false,
+        "photo_mode": "auto"
+      },
       "hero_image": "/assets/uploads/改良版・取り付け状態.JPG",
       "title": "段差でのレーダー外れを防ぐ！3Dプリント治具の試行錯誤",
       "image": "/assets/uploads/改良版・取り付け状態.JPG"

@@ -1,5 +1,7 @@
 """CMSのJSONから公開用HTMLを生成。画像変換はPillow。外部通信・publicへの書き込みなし。"""
 from pathlib import Path
+from collections import Counter
+from html.parser import HTMLParser
 from urllib.parse import urlsplit, quote, unquote, parse_qs
 from datetime import date, datetime, timezone, timedelta
 from email.utils import format_datetime
@@ -10,7 +12,7 @@ import os
 import re
 import shutil
 import sys
-from seo_markdown import render, safe_url
+from seo_markdown import COMMENTS, markdown_image_urls, render, safe_url
 from affiliate import disclosure
 from optimize_images import optimize_site
 from navigation import add_navigation
@@ -64,6 +66,11 @@ def validate_images(data):
             for v in value:
                 visit(v, key)
         elif isinstance(value, str):
+            if key == 'body':
+                value = COMMENTS.sub('', value)
+                for url in markdown_image_urls(value):
+                    if url.startswith('/assets/'):
+                        check(url)
             if key in {'image', 'hero_image', 'poster'}:
                 check(value)
             for url in re.findall(r'(?<![\w:/.-])/assets/[^\s"\'<>\\()]+?\.(?:jpe?g|png|webp|gif|svg|avif|heic|ico)(?:[?#][^\s"\'<>\\()]*)?', value, re.I):
@@ -73,6 +80,50 @@ def validate_images(data):
 
 def article_path(kind, slug):
     return ('/journeys/' if kind == 'journeys' else '/making/') + slug + '/'
+
+
+class ArticleImages(HTMLParser):
+    def __init__(self, article_only=False):
+        super().__init__()
+        self.article_only = article_only
+        self.container = None
+        self.depth = 0
+        self.images = Counter()
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if self.article_only:
+            if not self.depth and attrs.get('id') == 'article-body':
+                self.container, self.depth = tag, 1
+            elif self.depth and tag == self.container:
+                self.depth += 1
+        if tag == 'img' and (not self.article_only or self.depth):
+            path = local_image(attrs.get('src', ''))
+            if path:
+                self.images[path] += 1
+
+    def handle_endtag(self, tag):
+        if tag == self.container and self.depth:
+            self.depth -= 1
+
+
+def local_image(url):
+    parsed = urlsplit(url)
+    if not parsed.scheme and not parsed.netloc and parsed.path.startswith('/assets/'):
+        return unquote(parsed.path)
+    return None
+
+
+def verify_article_images(slug, expected, markup, optimized=None):
+    parser = ArticleImages(article_only=optimized is not None)
+    parser.feed(markup)
+    for source, count in expected.items():
+        destination = (optimized or {}).get(source, {}).get('defaultSrc', source)
+        destination = local_image(destination)
+        if parser.images[destination] < count:
+            phase = '画像最適化後' if optimized is not None else 'Markdown変換後'
+            raise ValueError(f'{slug}: {source} が{phase}の本文に不足しています。')
+        parser.images[destination] -= count
 
 
 def rss_feed(groups, base):
@@ -209,6 +260,7 @@ def build():
             if target.is_file():
                 target.unlink()
     generated = []
+    article_images = {}
     sitemap = ['/', '/journeys/', '/making/', '/contact/', '/privacy/']
     for kind, articles in groups.items():
         for item in articles:
@@ -217,6 +269,12 @@ def build():
             template = 'making-article/index.html' if making else 'journey/index.html'
             page = (PUBLIC / template).read_text(encoding='utf-8')
             body = disclosure(item.get('body', '')) + render(item.get('body', ''))
+            expected = Counter(path for url in markdown_image_urls(item.get('body') or '')
+                               if (path := local_image(url)))
+            verify_article_images(item['slug'], expected, body)
+            body_images = ArticleImages()
+            body_images.feed(body)
+            article_images[(route, item['slug'])] = body_images.images
             page = set_id(page, 'article-body', body)
             page = set_id(page, 'article-date', esc(str(item.get('date', ''))[:7].replace('-', '.')))
             image = safe_url(item.get('hero_image') or item.get('image') or '', True)
@@ -336,6 +394,10 @@ def build():
             page = page.replace('</head>', '<link rel="alternate" type="application/rss+xml" title="走って、つくって。 RSS" href="' + esc(base + '/feed.xml') + '">\n</head>', 1)
         dest.write_text(page, encoding='utf-8')
     optimize_site(ROOT, PUBLIC, OUT)
+    optimized = json.loads((OUT / 'assets/image-manifest.json').read_bytes())['images']
+    for (route, slug), expected in article_images.items():
+        page = (OUT / route.strip('/') / 'index.html').read_text(encoding='utf-8')
+        verify_article_images(slug, expected, page, optimized)
     assert_private_images(OUT)
     apply_analytics(OUT, base, sitemap)
     manifest_file.write_text(json.dumps({'articles': generated, 'source_files': source_files, 'navigation_files': navigation_files}, ensure_ascii=False, indent=2), encoding='utf-8')

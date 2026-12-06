@@ -5,6 +5,20 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from rakuten_links import prepare, MARKER
 
+IMAGE = re.compile(r'(?<!\\)!\[([^\]\n]*)\]\((?:<([^<>\n]+)>|([^\s)<>]+))(?:[ \t]+"[^"\n]*")?\)')
+COMMENTS = re.compile(r'<!--.*?(?:-->|\Z)', re.S)
+
+
+def image_destination(match):
+    return (match[2] or match[3]).replace(' ', '%20')
+
+
+def markdown_image_urls(source):
+    source = COMMENTS.sub('', source)
+    source = re.sub(r'^(?:```|~~~).*?(?:^(?:```|~~~)[^\n]*|\Z)', '', source, flags=re.M | re.S)
+    source = re.sub(r'`+[^`\n]+`+', '', source)
+    return [image_destination(match) for match in IMAGE.finditer(source)]
+
 
 def safe_url(value, image=False):
     value = html.unescape(value).strip()
@@ -114,6 +128,12 @@ def inline(value):
 
     value = value.replace('\x00', '')
     value = re.sub(r'`([^`]+)`', lambda m: save('<code>' + html.escape(m[1]) + '</code>'), value)
+    def image(match):
+        url = safe_url(image_destination(match), True)
+        label = html.escape(html.unescape(match[1]), quote=True)
+        return save(f'<img src="{html.escape(url, quote=True)}" alt="{label}">') if url else save(label)
+
+    value = IMAGE.sub(image, value)
     # タグは最終段階で許可リストによりサニタイズする。
     value = re.sub(r'<[^>]+>', lambda m: save(m[0]), value)
 
@@ -139,7 +159,7 @@ def inline(value):
 
 def render(source):
     """現在の記事で使用する見出し・段落・画像・リンク・表・リスト・HTMLに対応。"""
-    lines = str(source or '').replace('\r\n', '\n').splitlines()
+    lines = COMMENTS.sub('', str(source or '')).replace('\r\n', '\n').splitlines()
     out, paragraph, items = [], [], []
     list_tag = None
 

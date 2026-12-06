@@ -49,7 +49,12 @@ def candidate(image, format):
         if format == 'WEBP':
             rgb.save(output, format, quality=quality, method=4)
         else:
-            rgb.save(output, 'JPEG', quality=quality, subsampling=0, optimize=True, progressive=True)
+            try:
+                rgb.save(output, 'JPEG', quality=quality, subsampling=0, optimize=True, progressive=True)
+            except OSError:
+                # libjpegの進行・最適化エンコードが失敗した場合も、同じ品質から再評価する。
+                output = BytesIO()
+                rgb.save(output, 'JPEG', quality=quality, subsampling=0)
         encoded = output.getvalue()
         score = psnr(rgb, encoded)
         if score >= 38:
