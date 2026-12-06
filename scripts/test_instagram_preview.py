@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -88,13 +89,36 @@ class InstagramPreviewTests(unittest.TestCase):
             directory = Path(tmp)
             results = convert_photos(select_photos(self.making, body, settings), directory)
             self.assertEqual(len(results), 2)
-            self.assertEqual(results[0]['size'], results[1]['size'])
+            self.assertTrue(all(item['size'] == (1080, 1080) for item in results))
             self.assertTrue(results[1]['padding'])
             for item in results:
                 with Image.open(directory / item['file']) as photo:
                     self.assertEqual(photo.format, 'JPEG')
                     self.assertFalse(photo.getexif())
-                    self.assertTrue(0.8 <= photo.width / photo.height <= 1.91)
+                    self.assertEqual(photo.size, (1080, 1080))
+
+    def test_blurred_background_is_independent_of_order_and_skips_square(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            selected = []
+            for name, size in [('wide', (1200, 800)), ('tall', (800, 1200)), ('square', (1080, 1080))]:
+                source = root / f'{name}.png'
+                Image.new('RGB', size, (32, 128, 64)).save(source)
+                selected.append((source, name))
+            first, second = root / 'first', root / 'second'
+            first.mkdir()
+            second.mkdir()
+            with patch('preview_instagram.PUBLIC', root):
+                results = convert_photos(selected, first)
+                reversed_results = convert_photos(reversed(selected), second)
+            self.assertEqual([item['photo_size'] for item in results],
+                             [(1080, 720), (720, 1080), (1080, 1080)])
+            self.assertEqual([item['padding'] for item in results], [True, True, False])
+            for item, opposite in zip(results, reversed(reversed_results)):
+                jpeg = first / item['file']
+                self.assertEqual(jpeg.read_bytes(), (second / opposite['file']).read_bytes())
+                with Image.open(jpeg) as photo:
+                    self.assertEqual(photo.getpixel((10, 10)), photo.getpixel((540, 540)))
 
 
 if __name__ == '__main__':

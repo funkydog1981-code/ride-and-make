@@ -14,7 +14,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
-from PIL import Image, ImageCms, ImageOps
+from PIL import Image, ImageCms, ImageFilter, ImageOps
 
 from check_image_privacy import assert_clean
 from seo_markdown import render
@@ -34,7 +34,9 @@ ARTICLE_TAGS = {
 }
 IMAGE_FORMATS = {'JPEG', 'PNG', 'WEBP'}
 PHOTO_LIMIT = 5
-CANVAS_WIDTH = 1080
+CANVAS_SIZE = (1080, 1080)
+BACKGROUND_SIZE = (270, 270)
+BACKGROUND_BLUR_RADIUS = 18
 
 
 class ArticleMarkup(HTMLParser):
@@ -198,12 +200,6 @@ def select_photos(article, body, settings=None):
     return [(file, eligible[file]) for file in [hero, *photos]]
 
 
-def canvas_size(image):
-    ratio = image.width / image.height
-    height = round(CANVAS_WIDTH / ratio)
-    return CANVAS_WIDTH, min(1350, max(566, height))
-
-
 def load_photo(path):
     with Image.open(path) as source:
         if source.format not in IMAGE_FORMATS or getattr(source, 'is_animated', False):
@@ -220,12 +216,20 @@ def load_photo(path):
 
 
 def convert_photos(selected, directory):
-    results, size = [], None
+    results = []
+    size = CANVAS_SIZE
     for index, (source, alt) in enumerate(selected, start=1):
         photo = load_photo(source)
-        size = size or canvas_size(photo)
         resized = ImageOps.contain(photo, size, Image.Resampling.LANCZOS)
-        canvas = Image.new('RGB', size, 'white')
+        if resized.size == size:
+            canvas = Image.new('RGB', size, 'white')
+        else:
+            # ぼかしは縮小画像にだけ適用し、中央の写真を別レイヤーとして載せる。
+            background = ImageOps.fit(photo, BACKGROUND_SIZE, Image.Resampling.LANCZOS)
+            opaque = Image.new('RGB', BACKGROUND_SIZE, 'white')
+            opaque.paste(background, mask=background.getchannel('A'))
+            canvas = opaque.filter(ImageFilter.GaussianBlur(BACKGROUND_BLUR_RADIUS)).resize(
+                size, Image.Resampling.BICUBIC)
         offset = tuple((outer - inner) // 2 for outer, inner in zip(size, resized.size))
         canvas.paste(resized, offset, resized.getchannel('A'))
         output = directory / f'{index:02d}.jpg'
@@ -247,7 +251,7 @@ def write_preview(directory, report):
     cards = []
     for number, image in enumerate(report['images'], start=1):
         width, height = image['size']
-        padding = '、余白あり' if image['padding'] else ''
+        padding = '、ぼかし背景あり' if image['padding'] else ''
         cards.append(
             f'<figure><img src="{image["file"]}" width="{width}" height="{height}" '
             f'alt="{html.escape(image["alt"], quote=True)}"><figcaption>'

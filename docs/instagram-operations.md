@@ -38,7 +38,7 @@ GitHubリポジトリの **Settings → Secrets and variables → Actions** を�
 .\.venv\Scripts\python.exe -B scripts/preview_instagram.py journeys tanba-kuromame-ride .audit-work/preview-latest
 ```
 
-出力先は毎回新しいフォルダーを指定し、生成された `index.html` で写真順、余白、キャプション、タグを確認します。本番公開後は [JPEGマニフェスト](https://resonant-fairy-4cc735.netlify.app/instagram-assets/manifest.json) に対象記事の固定IDと予定枚数があることも確認できます。
+出力先は毎回新しいフォルダーを指定し、生成された `index.html` で写真順、ぼかし背景、キャプション、タグを確認します。投稿用JPEGはすべて1080 × 1080 pxです。中央の写真の縦横比を保ち、周囲が空く場合は同じ写真をぼかした背景で埋めます。本番公開後は [JPEGマニフェスト](https://resonant-fairy-4cc735.netlify.app/instagram-assets/manifest.json) に対象記事の固定IDと予定枚数があることも確認できます。
 
 ## 投稿用JPEGの容量管理
 
