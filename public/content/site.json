@@ -282,6 +282,50 @@
       "hero_image": "/assets/uploads/改良版・取り付け状態.JPG",
       "title": "段差でのレーダー外れを防ぐ！3Dプリント治具の試行錯誤",
       "image": "/assets/uploads/改良版・取り付け状態.JPG"
+    },
+    {
+      "making_info": {
+        "category": "3Dプリンター・自作パーツ",
+        "production_data": [
+          {
+            "label": "制作物",
+            "value": "ディスクブレーキ車用輪行エンド金具の棒部分",
+            "custom": false
+          },
+          {
+            "label": "使用した道具・機材",
+            "value": "3Dプリンター",
+            "custom": false
+          },
+          {
+            "label": "費用",
+            "value": "PETG約20g＝35円程度",
+            "custom": false
+          },
+          {
+            "label": "制作時間",
+            "value": "1.5時間",
+            "custom": false
+          }
+        ]
+      },
+      "body": "## 輪行エンド金具を軽くしたい\n\nディスクブレーキのロードバイクに乗り換えたことで、輪行用のエンド金具もディスクブレーキ対応のものに変更しました。しかし、総重量は142g。輪行用品としては少し重いと感じていました。\n\n構造を確認すると、アルミ削り出しの棒部分に軽量化の余地がありそうです。そこで、既存のパーツを活用しながら、棒部分を中心に3Dプリンターで自作することにしました。\n\n![純正品は142g](/assets/uploads/純正品総重量.jpg \"純正品は142g\")\n\n- - -\n\n## 第1試作：強度を重視して45g軽量化\n\n材料には耐熱性や靭性を考慮してPETGを選びました。まずは強度を重視し、壁面数6、充填率25%、積層ピッチ0.20mmで印刷しました。\n\n壁面数が多いため、内部はほぼ壁面だけで埋まる構造です。既存のパーツと組み合わせると、エンド金具一式の重量は97g。純正品から45g、約31.7%の軽量化ができました。\n\n![第1試作は97g](/assets/uploads/第1試作総重量.jpg \"第1試作は97g\")\n\n2026年7月から12月まで複数回の輪行に使用しましたが、その範囲では強度上の問題はありませんでした。一方、スルーアクスルを通す穴は外径＋0.2mmで設計したため、通す際に余裕がなく、使いにくさが残りました。\n\n- - -\n\n## 第2試作：穴の拡大と部位ごとに印刷条件を変える\n\n第1試作の部品が約半年の使用で汚れたり、傷んだりしてきたので、作り変えることに。\\\n第1試作の使用経験を踏まえ、今回は穴をさらに0.2mm拡大しました。また、棒全体に同じ印刷条件を適用するのではなく、軸部分とねじ部分で条件を変えることにしました。\n\n![図面](/assets/uploads/図面.png \"図面\")\n\nBambu Studioの高さ範囲モディファイアと積層ピッチの調整機能を活用しました。\n\n| 印刷条件  | 第1試作   | 第2試作・軸部分 | 第2試作・ねじ部分 |\n| ----- | ------ | -------- | --------- |\n| 高さ範囲  | 全体     | 0～116mm  | 116～130mm |\n| 壁面数   | 6      | 2        | 6         |\n| 充填率   | 25%    | 20%      | 25%       |\n| 積層ピッチ | 0.20mm | 0.26mm   | 0.12mm    |\n\n### 軸部分は軽量化を重視\n\n壁面数を2に減らし、充填率を20%に設定。内部に空間を設け、積層ピッチも0.26mmにすることで、軽量化と印刷時間の短縮を狙いました。\n\n![第1層はざっくり](/assets/uploads/第１層.png \"第1層はざっくり\")\n\n![第1層の内部、スカスカ](/assets/uploads/第１層内部状態.png \"第1層の内部、スカスカ\")\n\n### ねじ部分は強度と造形精度を重視\n\n壁面数は6のままとし、内部がほぼ壁面で埋まる構造を維持しました。この部分では設定した充填率の影響はほとんどありません。積層ピッチは0.12mmまで細かくし、ねじ山の造形精度向上を狙いました。\n\n![第2層は精密に](/assets/uploads/第２層.png \"第2層は精密に\")\n\n![第2層、みちみち](/assets/uploads/第２層内部状態.png \"第2層、みちみち\")\n\n- - -\n\n## エンド金具一式が142gから82gに\n\n第2試作品の総重量は82gになりました。\n\n| 比較   | 総重量  | 純正品からの軽量化 | 軽量化率  |\n| ---- | ---- | --------- | ----- |\n| 純正品  | 142g | —         | —     |\n| 第1試作 | 97g  | 45g       | 31.7% |\n| 第2試作 | 82g  | 60g       | 42.3% |\n\n![第2試作、82g](/assets/uploads/第2試作総重量.jpg \"第2試作、82g\")\n\n重量は棒単体ではなく、実際に輪行で持ち運ぶエンド金具一式で比較しています。第1試作からも15g軽くなりました。\n\n- - -\n\n## 取り付け確認と今後の課題\n\n第2試作品では、スルーアクスルがスムーズに通ることを確認できました。曲げ強度は第1試作より低下していますが、この部材の役割はスルーアクスルを締め込んだ際にリアエンド幅を保持することです。今回の取り付け確認では、圧縮による割れもありませんでした。\n\nただし、第2試作品の長期耐久性や実際の輪行時の強度は今後の確認課題です。取り付け時に問題がなかったことは、輸送時の荷重や衝撃に対する安全性を保証するものではありません。\n\n- - -\n\n## 3Dプリンターならではの軽量化\n\nアルミからPETGへの材質変更だけでなく、部位ごとに壁面数や充填率、積層ピッチを変えることで、さらに軽量化できました。\n\n外形寸法を変えずに内部構造を調整し、重量や強度、造形精度、印刷時間のバランスを考えられるのは、3Dプリンターならではの面白さです。\n\n- - -\n\n## YouTube動画\n\n<iframe src=\"https://www.youtube-nocookie.com/embed/KRxunds5YtM\" title=\"YouTube動画\" loading=\"lazy\" allowfullscreen></iframe>\n\n- - -\n\n<div class=\"product-card\">\n<img src=\"/assets/uploads/純正品総重量.jpg\" alt=\"\">\n<figure class=\"product-card__body\">\n<h3>オーストリッチ ディスクブレーキ用リアエンド金具　12ｍｍスルーアクスル</h3>\n<p class=\"product-card__description\">ディスクブレーキ用のリアエンド金具といえばこれ一択。<br>リムブレーキ時代を知っている身からするととても重くなったので驚きました。<br>今回軽量化にチャレンジし、に成功しました。<br>もし購入ご希望の方がいらっしゃれば、お問い合わせより連絡ください。</p>\n<p><a href=\"https://hb.afl.rakuten.co.jp/ichiba/5ac83edf.50e1ae05.5ac83ee0.6b49ef19/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbebike%2Fostrich-end-12r-th%2F&amp;link_type=text&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"word-wrap:break-word;\">オーストリッチ ディスクブレーキ用リアエンド金具　12ｍｍスルーアクスルを楽天市場で見る</a></p>\n</figure>\n</div>\n\n<div class=\"product-card\">\n<img src=\"/assets/uploads/a1mini.png\" alt=\"\">\n<figure class=\"product-card__body\">\n<h3>Bambu Lab A1 mini 3D プリンター</h3>\n<p class=\"product-card__description\">私の使っている3DプリンターBambu Labのa1-mini<br>大きなものは作れませんが、180㎜四方までのものを自分の好きなように設計し、出力できます。</p>\n<p><a href=\"https://hb.afl.rakuten.co.jp/ichiba/5ac80f2d.e21fe4c3.5ac80f2e.ae281cfd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmanelabo%2F20260501-00028%2F&amp;link_type=text&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9\" target=\"_blank\" rel=\"nofollow sponsored noopener\" style=\"word-wrap:break-word;\">Bambu Lab A1 mini 3D プリンターを楽天市場で見る</a></p>\n</figure>\n</div>",
+      "summary": "ディスクブレーキ車用の輪行エンド金具を3DプリンターでPETGを材料として出力し、軽量化。純正品142gから82gへ。2回の試作で得られた工夫と改善点を紹介します。",
+      "slug": "rinko-end-fitting-lightweight",
+      "date": "2026-12-12",
+      "instagram_article_id": "592f2334-5db0-472f-af2e-83bd2e6b3acc",
+      "instagram": {
+        "enabled": true,
+        "photo_mode": "auto",
+        "selected_photos": [
+          "/assets/uploads/純正品総重量.jpg",
+          "/assets/uploads/第2試作総重量.jpg",
+          null
+        ]
+      },
+      "hero_image": "/assets/uploads/比較写真.jpg",
+      "title": "輪行用エンド金具を3Dプリンターで42％軽量化！142gから82gへ",
+      "image": "/assets/uploads/比較写真.jpg"
     }
   ]
 }
