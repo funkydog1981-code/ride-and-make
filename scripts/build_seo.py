@@ -196,12 +196,17 @@ def metadata(source, title, summary, route, base, image='', noindex=False, artic
             f'<meta name="twitter:image" content="{esc(image)}">']
     if noindex:
         tags.append('<meta name="robots" content="noindex,follow">')
+    structured = None
     if article:
         structured = {'@context': 'https://schema.org', '@type': 'Article', 'headline': article['title'],
                       'description': summary, 'image': [image], 'mainEntityOfPage': url,
                       'author': {'@type': 'Person', 'name': 'Funky Maguro'}}
         if article.get('date'):
             structured['datePublished'] = str(article['date'])
+    elif route == '/':
+        structured = {'@context': 'https://schema.org', '@type': 'WebSite',
+                      'name': '走って、つくって。', 'url': url}
+    if structured:
         tags.append('<script type="application/ld+json">' + json.dumps(structured, ensure_ascii=False).replace('<', '\\u003c') + '</script>')
     return source.replace('</head>', '\n' + '\n'.join(tags) + '\n</head>', 1)
 
